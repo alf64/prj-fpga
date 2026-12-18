@@ -1,0 +1,95 @@
+m255
+K4
+z2
+!s11e vcom 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/dev/code/private/prj-fpga/max10/FrequencyDivider/simulation/modelsim
+Efreqdiv
+Z1 w1796121706
+Z2 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z3 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z4 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 0
+R0
+Z5 8C:/dev/code/private/prj-fpga/max10/FrequencyDivider/FreqDiv.vhd
+Z6 FC:/dev/code/private/prj-fpga/max10/FrequencyDivider/FreqDiv.vhd
+l0
+L15 1
+V<<]mD71R6;6U5ijmKDaa83
+!s100 NOfEN6eJW4N3Dan]YeG>c0
+Z7 OV;C;2020.1;71
+33
+Z8 !s110 1797313287
+!i10b 1
+Z9 !s108 1797313287.000000
+Z10 !s90 -reportprogress|300|-2008|-work|work|C:/dev/code/private/prj-fpga/max10/FrequencyDivider/FreqDiv.vhd|
+Z11 !s107 C:/dev/code/private/prj-fpga/max10/FrequencyDivider/FreqDiv.vhd|
+!i113 1
+Z12 o-2008 -work work
+Z13 tExplicit 1 CvgOpt 0
+Atestarc
+R2
+R3
+R4
+DEx4 work 7 freqdiv 0 22 <<]mD71R6;6U5ijmKDaa83
+!i122 0
+l33
+L32 22
+V7OIK?j<neV<3Po>PQ0N5P0
+!s100 @FXoFd`AzCV7E_a399P`g1
+R7
+33
+R8
+!i10b 1
+R9
+R10
+R11
+!i113 1
+R12
+R13
+Efreqdiv_vhd_tst
+Z14 w1796121086
+R3
+R4
+!i122 1
+R0
+Z15 8C:/dev/code/private/prj-fpga/max10/FrequencyDivider/simulation/modelsim/FreqDiv_tb.vhd
+Z16 FC:/dev/code/private/prj-fpga/max10/FrequencyDivider/simulation/modelsim/FreqDiv_tb.vhd
+l0
+L31 1
+Vf9O0eXXc3e507?@>7^eR:0
+!s100 Vd0U2IhCDUF?BWFP>LBAZ3
+R7
+33
+Z17 !s110 1797313288
+!i10b 1
+Z18 !s108 1797313288.000000
+Z19 !s90 -reportprogress|300|-2008|-work|work|C:/dev/code/private/prj-fpga/max10/FrequencyDivider/simulation/modelsim/FreqDiv_tb.vhd|
+!s107 C:/dev/code/private/prj-fpga/max10/FrequencyDivider/simulation/modelsim/FreqDiv_tb.vhd|
+!i113 1
+R12
+R13
+Afreqdiv_arch
+R3
+R4
+DEx4 work 15 freqdiv_vhd_tst 0 22 f9O0eXXc3e507?@>7^eR:0
+!i122 1
+l50
+L33 72
+VXJKG5zU]7MYi1Rl>g;cM`1
+!s100 f6@X14aAjKKfzXV>_lC^Z1
+R7
+33
+R17
+!i10b 1
+R18
+R19
+Z20 !s107 C:/dev/code/private/prj-fpga/max10/FrequencyDivider/simulation/modelsim/FreqDiv_tb.vhd|
+!i113 1
+R12
+R13

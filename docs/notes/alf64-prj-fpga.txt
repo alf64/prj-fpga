@@ -1,0 +1,126 @@
+###############################################################
+####################### alf64-prj-fpga ########################
+###############################################################
+
+MAXimator uses the following FPGA chip from the MAX10 family:
+10M08DAF256C8GES
+
+10M08DAF256C8GES means the following (from the m10_DeviceOverview.pdf):
+* 10M     = MAX10 family
+* 08      = 8K logic elements
+* DA      = Dual supply - analog and flash features with RSU option
+* F       = FineLine BGA (FBGA) package
+* 256     = 256 pins
+* C       = Commercial Operating Temperature (0 - 85 C)
+* 8       = Speed grade (8 = slowest, 6 = fastest)
+* G       = RoHS6
+* ES      = Engineering Sample
+
+10M08DAF256C8GES has the following:
+* 8K LE cells
+* 378kb of configurable memory (M9K modules)
+* 1376kb internal flash memory for user
+* Internal flash for fpga configuration (no need for external configurators to store the bitstream in nonvolatile form)
+* Built-in 12-bit ADC Fs=1MHz
+* 2x PLL
+* Integrated temperature sensor
+* 24 Multiplicators
+* LVDS module (for LCDs)
+* internal clock signal generator
+
+MAXimator board features:
+* 10M08DAF256C8GES FPGA MAX10 chip
+* voltage translators for GPIOs allowing for 3.3V and 5V voltages
+* ADC inputs are up to +2.5V compatible (2.5 is the max for ADC)
+* 10MHz clock signal
+* 4x LED
+* MicroSD socket
+* HDMI socket
+* USB micro socket (power supply)
+* UART socket
+
+
+###################### How to setup and work on the project in Quartus Prime 20.1 ######################
+----- Install required software -----
+Why the 20.1 version of Quartus and dependencies is used here - it's because it comes with totally free ModelSim.
+This is the last version that supports that free ModelSim.
+In newer versions ModelSim is also free but it requires to download license file that can expire in time.
+X. Install Quartus Prime 20.1, ModelSim and DeviceSupport (MAX10, CycloneIV).
+X. Connect the ZL32PRG programmer to PC through USB.
+ - Inspect Device Manager in your Windows OS. The programmer will probably be detected as device without drivers, because version 20.1 of Quartus includes the driver with corrupted signatures.
+ - You need to manually install the driver (the one that i attached from Quartus 24.1). Right click and choose to update/install the driver. Point to location that contains the driver.
+
+----- Setup new project (refer to quartus-first-prj-tutorial.pdf for pics and details) -----
+X. Create the folder where you will want to store your project
+X. Open Quartus Prime
+X. File -> New Project Wizard...
+X. When asked, choose the following:
+ - directory where your project shall be created (point to the created directory)
+ - name of the project
+ - name of the top entity (typically the same as the name of the project)
+X. When asked, choose the "Empty Project" instead of "Project template"
+X. When asked to Add Files choose to "Next" (do not add anything if you don't have any vhdl files yet)
+X. When asked, select the Device you will work with:
+ - for Maximator devkit select: 10M08DAF256C8GES
+ - for Waveshare CoreEP4CE6 select: EP4CE6E22C8
+X. When asked to specify EDA tools, leave most of the stuff set to None and do the change only for the Simulation:
+ - Tool name: ModelSim-Altera
+ - Format(s): VHDL
+X. When the project is created, there will be Project Navigator to the left.
+Default view in this navigator is set to Hierarchy.
+You'd better change it to Files to be able to see what source files are in the project (at the moment there will be nothing, but we are going to add some file).
+X. Create new Source file in Quartus:
+ - File -> New... -> VHDL File
+ - New empty file will be opened. Write anything to it and save it (Ctrl + S)
+ - When saving there will be a browser window asking to choose when to save
+ - in this browser there is an option to check in the right lower corner that allows to automatically add this file to the project
+ - if this is a file that will contain main entity, it is good practice to name the file the same as the main entity that you have specified when creating the project
+ - save to your project directory. Make sure the file has .vhd extension
+ - file should be visible in Project Navigator
+ - whenever you would need to add more files to the project, right click on Files in Project NAvigator and select 'Add/Remove files in project'
+ - only files added to the project and visible in Project Navigator will be take into compilation and synthesis proecess
+X. If the file that you created will contain main entity, right click on it in Project Navigator and choose: 'Set as Top-Level entity'
+X. Set VHDL standard you are going to write the design in: Assignments -> Settings -> Compiler Settings -> VHDL input: choose VHDL 2008.
+X. Choose the language in which the IP would be generated if you decide to do so: Assignments -> Settings -> IP Settings: choose VHDL
+X. Set the path to where your ModelSim-Altera is installed:
+Tools -> Options -> Eda Tool Options -> ModelSim-Altera: <point to your ModelSim installation path, i.e.: C:\installations\intelFPGA_lite\20.1\modelsim_ase\win32aloem>
+X. In 'Tools -> Options -> Text Editor' you can change to use spaces instead of tabs.
+In fact you can also change the prefered text editor from the built-in one to i.e. Notepad (In 'Tools -> Options -> Text Editor').
+X. The project is now ready to start working on! Write some VHDL code into your .vhd source code file.
+X. Highlight your .vhd file in project navigator and click Processing -> Analyze Current File to perform VHDL syntax check.
+This will tell you if your .vhd is correctly written in terms of VHDL syntax. Keep in mind that proper syntax doesn't mean that the code is synthezable.
+X. When you are fine with syntax and ready to test your design, click: Processing -> Start -> Start Analysis & Synthesis.
+
+
+----- Functional simulation of your project (Test Bench) -----
+X. To perform the functional simulation, your project must be synthesized, so do the: Processing -> Start -> Start Analysis & Synthesis.
+X. The test of your project is called a 'test bench' and should also be written in VHDL (or Verilog, depending on the settings of the project).
+Test bench VHDL file does not need to be synthezable, it only needs to be written correctly in terms of syntax (only perform 'Processing -> Analyze Current File' while the file is opened in Quartus editor).
+It is perfectly suitable to use parts of the syntax that are never synthezable i.e. 'wait for 100 ns' in test bench.
+X. To create a test bench file from the template, choose: Processing -> Start -> Start Test Bench Template Writer
+Quartus will create a basic test bench template file based on the top entity vhdl file of your project.
+The report will be created telling you the details of performed operation.
+In the 'Flow Non-Default Global Settings' there will be information of the created test bench file:
+ - where it was created and what is its name
+ - simulation details (duration, time scale, etc.)
+Most likely created test bench file is a .vht file under the simulation/modelsim/ directory of your project, i.e.: simulation/modelsim/FreqDiv_tb.vht
+If the file is in .vht extension, it's better to change the extension to .vhd, so your text editors like Notepad++ will associate it with vhdl syntax.
+The name of the test bench file is inherited from the top entity vhdl file of your project.
+X. You should open the test bench file in Quartus (File -> Open...) and write the test behavior yourself.
+X. The test bench file is not meant to be added to your project tree, because it is not a part of the design. You must always open it separately.
+Analyze it to make sure it is correctly written (Processing -> Analyze Current File).
+X. Configure the project to run your test bench file in ModelSim-Altera through the Quartus:
+'Assignments -> Settings -> EDA Tools Settings -> Simulation': Check the 'Compile Test Bench' option and point to your test bench there (see @quartus01.png)
+Make sure you also specify the correct Top Level Module name there, which is a main module from your test bench file
+and also set a time of simulation ('Run for') because otherwise the simulation will go on forever (@see quartus02.png)
+X. Run the simulation: Tools -> Run Simulation Tool -> RTL Simulation
+X. Generated waveform by default may seem like there are no changes to your signals at all, but that's because you need to tweak the timeline a little.
+ - It by default display things in picoseconds (ps) and also only shows the end part of the simulation.
+Change the unit to your likings (i.e. nanoseconds) by clicking 'Grid Timeline & Cursor Control...' in the left lower corner (@see quartus03.png) and tweak 'Time units' parameter.
+ - By default the displayed time region is from the very end of the simulation. You have to manually set what region of time you want to see.
+ Click on 'Insert cursor' to add a second cursor, edit the time value of this cursor (by right-clicking it) then click on 'Zoom Between Cursors'.
+ The timeline grid will adjust to show the time between cursors. (@see quartus04.png)
+ - you can also re-run the simulation i.e. for shorter time by setting the time at the top and clicking: Restart then Run-All (see @quartus05.png)
+ - you can also click on 'ContinueRun' to extend the simulation by the time that is filled at the top
+
+

@@ -1,0 +1,29 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "clkOutput0",
+					"strict" : false
+				},
+				{
+					"name" : "clkOutput1",
+					"strict" : false
+				},
+				{
+					"name" : "clkOutput2",
+					"strict" : false
+				},
+				{
+					"name" : "clkOutput3",
+					"strict" : false
+				},
+				{
+					"name" : "clkInput",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

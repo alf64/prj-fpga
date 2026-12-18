@@ -1,0 +1,43 @@
+|FreqDiv
+clkInput => clkOutput3~reg0.CLK
+clkInput => clkOutput2~reg0.CLK
+clkInput => clkOutput1~reg0.CLK
+clkInput => clkOutput0~reg0.CLK
+clkInput => cnt[0].CLK
+clkInput => cnt[1].CLK
+clkInput => cnt[2].CLK
+clkInput => cnt[3].CLK
+clkInput => cnt[4].CLK
+clkInput => cnt[5].CLK
+clkInput => cnt[6].CLK
+clkInput => cnt[7].CLK
+clkInput => cnt[8].CLK
+clkInput => cnt[9].CLK
+clkInput => cnt[10].CLK
+clkInput => cnt[11].CLK
+clkInput => cnt[12].CLK
+clkInput => cnt[13].CLK
+clkInput => cnt[14].CLK
+clkInput => cnt[15].CLK
+clkInput => cnt[16].CLK
+clkInput => cnt[17].CLK
+clkInput => cnt[18].CLK
+clkInput => cnt[19].CLK
+clkInput => cnt[20].CLK
+clkInput => cnt[21].CLK
+clkInput => cnt[22].CLK
+clkInput => cnt[23].CLK
+clkInput => cnt[24].CLK
+clkInput => cnt[25].CLK
+clkInput => cnt[26].CLK
+clkInput => cnt[27].CLK
+clkInput => cnt[28].CLK
+clkInput => cnt[29].CLK
+clkInput => cnt[30].CLK
+clkInput => cnt[31].CLK
+clkOutput0 <= clkOutput0~reg0.DB_MAX_OUTPUT_PORT_TYPE
+clkOutput1 <= clkOutput1~reg0.DB_MAX_OUTPUT_PORT_TYPE
+clkOutput2 <= clkOutput2~reg0.DB_MAX_OUTPUT_PORT_TYPE
+clkOutput3 <= clkOutput3~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
