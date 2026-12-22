@@ -60,7 +60,9 @@ BEGIN
 init : PROCESS                                               
 -- variable declarations                                     
 BEGIN                                                        
-        -- code that executes only once
+    -- code that executes only once
+
+    -- lines below could be an alternative to loop
 --    clkInput <= '0';
 --    wait for 50ns;
 --    clkInput <= '1';
@@ -79,8 +81,8 @@ BEGIN
 --    wait for 50ns;
 --    clkInput <= '0';
 
-    -- Starting condition
-    clkInput <= '0';
+    -- loop version
+    clkInput <= '0'; -- Starting condition
     -- toggle the clk input x100 times
     for cnt_val in 0 to 99 loop
         --clkInput <= '0';
